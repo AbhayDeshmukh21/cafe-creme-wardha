@@ -1,74 +1,60 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ASSETS, BRAND_INFO } from '../data/cafeData';
+import { ASSETS, BRAND_INFO, HERO_SRC_SET } from '../data/cafeData';
 import { CircularText } from './CircularText';
 import { Navbar } from './Navbar';
 
-interface HeroSectionProps {
-  onNavigate: (targetId: string) => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
+export const HeroSection: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReducedMotion || !contentRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-reveal',
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          stagger: 0.1,
-          ease: 'power3.out',
-          delay: 0.1,
-        }
-      );
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.55 } })
+        .from('.hero-photo', { scale: 1.025 }, 0)
+        .from('.hero-reveal', { y: 12, opacity: 0.75, stagger: 0.06 }, 0.05);
     }, heroRef);
-
-    return () => ctx.revert();
+    return () => motion.revert();
   }, []);
 
   return (
     <section
       ref={heroRef}
       id="hero"
+      tabIndex={-1}
       aria-label="Café Crème Wardha Hero"
-      className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#DEC4AB]"
+      className="hero relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#DEC4AB]"
     >
       {/* Desktop & Tablet Full-Bleed Hero Photograph */}
-      <div className="hidden md:block absolute inset-0 z-0 pointer-events-none select-none">
+      <div className="hero-wide hidden lg:block absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src={ASSETS.heroBg}
+          srcSet={HERO_SRC_SET}
+          sizes="100vw"
           alt="Café Crème signature cup resting on a textured natural stone pedestal"
           width={3340}
           height={1882}
           fetchPriority="high"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center"
+          className="hero-photo w-full h-full object-cover object-center"
         />
       </div>
 
       {/* Mobile Dedicated Hero Photograph Framing: keeps takeaway cup & rock sharp and unobstructed above the headline */}
-      <div className="md:hidden relative w-full pt-20 px-4 pointer-events-none select-none z-0">
+      <div className="hero-compact lg:hidden relative w-full pt-20 px-4 pointer-events-none select-none z-0">
         <div className="relative w-full aspect-[16/11] rounded-2xl overflow-hidden">
           <img
             src={ASSETS.heroBg}
+            srcSet={HERO_SRC_SET}
+            sizes="100vw"
             alt="Café Crème signature cup resting on a textured natural stone pedestal"
             width={3340}
             height={1882}
             fetchPriority="high"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[62%_center] scale-[1.06]"
+            className="hero-photo w-full h-full object-cover object-[62%_center] scale-[1.06]"
           />
           <div
             aria-hidden="true"
@@ -78,15 +64,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
       </div>
 
       {/* Transparent Top Navigation */}
-      <Navbar onNavigate={onNavigate} />
+      <Navbar />
 
       {/* Main Hero Inner Layout */}
       <div
-        ref={contentRef}
         className="relative z-10 flex-1 flex flex-col justify-between max-w-[1360px] w-full mx-auto px-6 sm:px-10 lg:px-16 pt-2 md:pt-28 pb-8 sm:pb-10"
       >
         {/* Top Metadata Row: Location Label (Left) & Rotating Circular Text (Upper-Right) */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="hero-meta flex items-start justify-between gap-4">
           <p className="hero-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#321D18]/80 pt-1 md:pt-2">
             WARDHA, MAHARASHTRA
           </p>
@@ -94,14 +79,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           <div className="hero-reveal -mt-2 md:mt-0">
             <CircularText
               text={BRAND_INFO.circularText}
-              spinDuration={18}
-              onHover="speedUp"
             />
           </div>
         </div>
 
         {/* Center-Left Editorial Headline & Actions */}
-        <div className="my-auto py-4 md:py-12 max-w-xl">
+        <div className="hero-copy my-auto py-4 lg:py-12 max-w-xl">
           <p className="hero-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#321D18]/80 mb-3 sm:mb-4">
             {BRAND_INFO.heroEyebrow}
           </p>
@@ -122,39 +105,36 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
           {/* CTA Buttons */}
           <div className="hero-reveal flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('collection')}
+            <a
+              href="#collection"
               className="group inline-flex items-center justify-center gap-2.5 bg-[#24130F] text-[#F5EBDD] font-mono text-[11px] uppercase tracking-[0.2em] px-6 sm:px-7 py-3.5 sm:py-4 rounded-full hover:bg-[#321D18] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
             >
-              <span>EXPLORE OUR MENU</span>
+              <span>EXPLORE OUR SIGNATURES</span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
               >
                 →
               </span>
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('visit-us')}
+            <a
+              href="#visit-us"
               className="inline-flex items-center justify-center bg-[#F5EBDD]/65 hover:bg-[#F5EBDD] text-[#24130F] border border-[#321D18]/30 hover:border-[#321D18] font-mono text-[11px] uppercase tracking-[0.2em] px-6 sm:px-7 py-3.5 sm:py-4 rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               FIND US
-            </button>
+            </a>
           </div>
         </div>
 
         {/* Bottom Supporting Scroll Prompt */}
         <div className="hero-reveal flex items-center justify-between pt-3 md:pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('story')}
+          <a
+            href="#story"
             className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#321D18]/75 hover:text-[#321D18] transition-colors cursor-pointer whitespace-nowrap"
           >
             SCROLL TO EXPLORE
-          </button>
+          </a>
           <span
             aria-hidden="true"
             className="hidden sm:block w-[1px] h-7 bg-[#321D18]/25"

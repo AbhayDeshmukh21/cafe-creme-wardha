@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
               href={BRAND_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8D8C2]/80 hover:text-[#F5EBDD] transition-colors whitespace-nowrap"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8D8C2]/80 hover:text-[#F5EBDD] transition-colors whitespace-nowrap inline-flex items-center min-h-11"
             >
               Instagram
             </a>
@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
               href={BRAND_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8D8C2]/80 hover:text-[#F5EBDD] transition-colors whitespace-nowrap"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E8D8C2]/80 hover:text-[#F5EBDD] transition-colors whitespace-nowrap inline-flex items-center min-h-11"
             >
               Google Maps
             </a>
@@ -41,10 +41,10 @@ export const Footer: React.FC = () => {
 
         {/* Lower Row: Copyright & Location Note */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8D8C2]/50">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8D8C2]/75">
             {BRAND_INFO.copyright}
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8D8C2]/40">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8D8C2]/70">
             NEAR DATTA MEGHE MEDICAL COLLEGE, SAWANGI
           </p>
         </div>

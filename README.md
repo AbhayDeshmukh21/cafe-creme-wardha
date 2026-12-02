@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Café Crème website
 
-# Run and deploy your AI Studio app
+A static React and TypeScript landing page built with Vite and Tailwind CSS.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/2649e947-e8b7-4190-9318-5d81ca32e604
+Use the Node version supported by the locked Vite version and restore dependencies with npm.
 
-## Run Locally
+```sh
+npm ci
+npm run dev
+npm run lint
+node --import tsx --test src/data/cafeData.test.ts
+npm run build
+npm run preview
+```
 
-**Prerequisites:**  Node.js
+The website uses public images, Google Fonts and outbound business links. Local development requires no API credentials.
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The audit and implementation records are in [website-audit](website-audit/).

@@ -1,33 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/cafeData';
 
-interface NavbarProps {
-  onNavigate: (targetId: string) => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
-  ) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    onNavigate(targetId);
-  };
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const closeOnResize = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnResize);
+    return () => desktop.removeEventListener('change', closeOnResize);
+  }, []);
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-10 lg:px-16 py-6 md:py-8">
+    <header onKeyDown={(event) => {
+      if (event.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    }} className="absolute top-0 left-0 right-0 z-40 px-6 sm:px-10 lg:px-16 py-6 md:py-8">
       <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-8">
         {/* Zone 1: Single clean wordmark */}
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          href="#hero"
           className="font-script text-2xl sm:text-3xl text-[#321D18] tracking-normal whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#321D18]"
         >
           {BRAND_INFO.name}
@@ -40,21 +38,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         >
           <a
             href="#story"
-            onClick={(e) => handleNavClick(e, 'story')}
+            onClick={() => setMobileMenuOpen(false)}
             className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#321D18]/85 hover:text-[#321D18] transition-colors duration-150 whitespace-nowrap shrink-0 relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#321D18] hover:after:w-full after:transition-all after:duration-200"
           >
             Story
           </a>
           <a
             href="#collection"
-            onClick={(e) => handleNavClick(e, 'collection')}
+            onClick={() => setMobileMenuOpen(false)}
             className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#321D18]/85 hover:text-[#321D18] transition-colors duration-150 whitespace-nowrap shrink-0 relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#321D18] hover:after:w-full after:transition-all after:duration-200"
           >
             Collection
           </a>
           <a
             href="#visit-us"
-            onClick={(e) => handleNavClick(e, 'visit-us')}
+            onClick={() => setMobileMenuOpen(false)}
             className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#321D18]/85 hover:text-[#321D18] transition-colors duration-150 whitespace-nowrap shrink-0 relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-[#321D18] hover:after:w-full after:transition-all after:duration-200"
           >
             Visit Us
@@ -75,7 +73,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
 
         {/* Mobile menu button */}
         <button
+          ref={toggleRef}
           type="button"
+          aria-controls="mobile-navigation"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -86,8 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
       </div>
 
       {/* Compact Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
+      {(
         <nav
+          id="mobile-navigation"
+          hidden={!mobileMenuOpen}
           aria-label="Mobile Navigation"
           className="md:hidden mt-3 rounded-2xl bg-[#F5EBDD]/95 backdrop-blur-md border border-[#321D18]/15 px-6 py-5 shadow-lg"
         >
@@ -95,8 +97,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <li>
               <a
                 href="#story"
-                onClick={(e) => handleNavClick(e, 'story')}
-                className="block py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-11 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
               >
                 Story
               </a>
@@ -104,8 +106,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <li>
               <a
                 href="#collection"
-                onClick={(e) => handleNavClick(e, 'collection')}
-                className="block py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-11 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
               >
                 Collection
               </a>
@@ -113,8 +115,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             <li>
               <a
                 href="#visit-us"
-                onClick={(e) => handleNavClick(e, 'visit-us')}
-                className="block py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-11 font-mono text-xs uppercase tracking-[0.2em] text-[#321D18]"
               >
                 Visit Us
               </a>

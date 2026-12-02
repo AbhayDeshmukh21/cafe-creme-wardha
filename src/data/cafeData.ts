@@ -3,6 +3,7 @@ export interface SignatureProduct {
   name: string;
   description: string;
   imageSrc: string;
+  imageSrcSet: string;
   imageWidth: number;
   imageHeight: number;
   podiumSlot: 'left' | 'center-back' | 'center-front' | 'right';
@@ -20,15 +21,6 @@ export interface SignatureProduct {
     shadowWidthPct: number;
     shadowHeightPct: number;
   };
-  /**
-   * Callout label & curved arrow placement relative to the 1672x941 stage
-   */
-  calloutPlacement: {
-    leftPct: number;
-    topPct: number;
-    align: 'left' | 'center' | 'right';
-    arrowVariant: 'dalgona' | 'kuka' | 'brownie' | 'redfizz';
-  };
 }
 
 export const BRAND_INFO = {
@@ -36,10 +28,9 @@ export const BRAND_INFO = {
   location: 'Wardha, Maharashtra',
   tagline: "Lip Lickin' Happiness",
   heroEyebrow: "LIP LICKIN' HAPPINESS — EST. WARDHA",
-  heroHeadingLines: ['A Little Sip', 'of Happiness.'],
   heroSubtext: 'Good coffee. Delicious cravings. Unforgettable moments.',
   circularText: 'CAFÉ CRÈME • WARDHA • ',
-  address: 'Near Datta Meghe Medical College, Sawangi, Wardha, Maharashtra.',
+  address: 'Café Crème , near maruti car showroom , nalwadi , nagpur road , wardha',
   openingHours: '10:00 AM – 10:30 PM',
   openingDays: 'Open every day of the week.',
   instagramHandle: '@cafe_creme_wardha',
@@ -48,13 +39,15 @@ export const BRAND_INFO = {
   copyright: '© 2026 CAFÉ CRÈME WARDHA. ALL RIGHTS RESERVED.',
 } as const;
 
+export const HERO_SRC_SET = '/assets/cafe/hero-480.webp 480w, /assets/cafe/hero-960.webp 960w, /assets/cafe/hero-1600.webp 1600w, /assets/cafe/hero-2560.webp 2560w';
+
 export const ASSETS = {
-  heroBg: '/assets/aistudio/Cafe_Cr_me_Cup_on_Textured_Rock__1__43900e4f.png',
-  podiumEmptyBg: '/assets/aistudio/Minimal_Beige_Podium_Display_Scene_e08a526a.png',
-  dalgonaPng: '/assets/aistudio/Layered_Whipped_Coffee_Dessert_in_Glass_Mug_15df6e0d.png',
-  kukaPng: '/assets/aistudio/Decadent_Chocolate_Cookie_Milkshake_69f5be7b.png',
-  browniePng: '/assets/aistudio/Decadent_Chocolate_Brownie_Sundae_20f4b2c8.png',
-  redFizzPng: '/assets/aistudio/Vibrant_Fizzy_Lime_Soda_Pilsner_c1595d10.png',
+  heroBg: '/assets/cafe/hero-1600.webp',
+  podiumEmptyBg: '/assets/cafe/podium-1280.webp',
+  dalgonaPng: '/assets/cafe/dalgona-560.webp',
+  kukaPng: '/assets/cafe/kuka-440.webp',
+  browniePng: '/assets/cafe/brownie-760.webp',
+  redFizzPng: '/assets/cafe/mojito-620.webp',
 } as const;
 
 export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
@@ -63,6 +56,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
     name: 'Dalgona Crème',
     description: 'Velvety whipped coffee foam layered over chilled milk.',
     imageSrc: ASSETS.dalgonaPng,
+    imageSrcSet: '/assets/cafe/dalgona-240.webp 240w, /assets/cafe/dalgona-560.webp 560w',
     imageWidth: 1074,
     imageHeight: 1465,
     podiumSlot: 'left',
@@ -77,18 +71,13 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
       shadowWidthPct: 14.2,
       shadowHeightPct: 3.4,
     },
-    calloutPlacement: {
-      leftPct: 6.5,
-      topPct: 21.0,
-      align: 'center',
-      arrowVariant: 'dalgona',
-    },
   },
   {
     id: 'kuka',
-    name: 'Kuka Royale',
+    name: 'Bournville Kuka',
     description: 'Our legendary thick crushed-chocolate blend with roasted cookie crunch.',
     imageSrc: ASSETS.kukaPng,
+    imageSrcSet: '/assets/cafe/kuka-200.webp 200w, /assets/cafe/kuka-440.webp 440w',
     imageWidth: 864,
     imageHeight: 1821,
     podiumSlot: 'center-back',
@@ -103,18 +92,13 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
       shadowWidthPct: 12.0,
       shadowHeightPct: 2.8,
     },
-    calloutPlacement: {
-      leftPct: 30.5,
-      topPct: 8.5,
-      align: 'center',
-      arrowVariant: 'kuka',
-    },
   },
   {
     id: 'brownie',
     name: 'Sizzling Brownie',
     description: 'Warm fudge brownie sizzling in molten chocolate with vanilla ice cream.',
     imageSrc: ASSETS.browniePng,
+    imageSrcSet: '/assets/cafe/brownie-320.webp 320w, /assets/cafe/brownie-760.webp 760w',
     imageWidth: 1536,
     imageHeight: 1024,
     podiumSlot: 'center-front',
@@ -129,18 +113,13 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
       shadowWidthPct: 25.5,
       shadowHeightPct: 5.2,
     },
-    calloutPlacement: {
-      leftPct: 59.5,
-      topPct: 45.0,
-      align: 'center',
-      arrowVariant: 'brownie',
-    },
   },
   {
     id: 'redfizz',
-    name: 'Red Fizz Lime Soda',
+    name: 'Watermelon Mojito',
     description: 'Chilled sparkling lime soda with a crisp, refreshing berry fizz.',
     imageSrc: ASSETS.redFizzPng,
+    imageSrcSet: '/assets/cafe/mojito-260.webp 260w, /assets/cafe/mojito-620.webp 620w',
     imageWidth: 992,
     imageHeight: 1586,
     podiumSlot: 'right',
@@ -154,12 +133,6 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
       shadowBottomPct: 18.8,
       shadowWidthPct: 11.8,
       shadowHeightPct: 2.9,
-    },
-    calloutPlacement: {
-      leftPct: 84.5,
-      topPct: 13.0,
-      align: 'center',
-      arrowVariant: 'redfizz',
     },
   },
 ];

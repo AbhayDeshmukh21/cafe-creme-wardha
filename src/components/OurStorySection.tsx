@@ -1,69 +1,19 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ASSETS, BRAND_INFO } from '../data/cafeData';
+import React from 'react';
+import { ASSETS, BRAND_INFO, HERO_SRC_SET } from '../data/cafeData';
 
-gsap.registerPlugin(ScrollTrigger);
 
 export const OurStorySection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.story-reveal',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 78%',
-            once: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        '.story-image-reveal',
-        { y: 28, opacity: 0, scale: 0.98 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1.0,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-            once: true,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="story"
+      tabIndex={-1}
       aria-labelledby="story-heading"
       className="relative w-full bg-[#F5EBDD] text-[#321D18] py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16 overflow-hidden"
     >
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
         {/* Left Column: Editorial Story Copy */}
         <div className="lg:col-span-6 lg:pr-6">
-          <p className="story-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#B9895D] mb-4 sm:mb-5">
+          <p className="story-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#86512f] mb-4 sm:mb-5">
             OUR STORY
           </p>
 
@@ -92,7 +42,7 @@ export const OurStorySection: React.FC = () => {
           </div>
 
           {/* Decorative Supporting Text */}
-          <p className="story-reveal font-script text-3xl sm:text-4xl text-[#B9895D] mt-8 sm:mt-10 select-none">
+          <p className="story-reveal font-script text-3xl sm:text-4xl text-[#86512f] mt-8 sm:mt-10 select-none">
             {BRAND_INFO.tagline}
           </p>
         </div>
@@ -103,6 +53,8 @@ export const OurStorySection: React.FC = () => {
             <div className="relative w-full aspect-[4/4.7] rounded-t-full overflow-hidden bg-[#DFC5AD] shadow-[0_20px_50px_rgba(50,29,24,0.08)]">
               <img
                 src={ASSETS.heroBg}
+                srcSet={HERO_SRC_SET}
+                sizes="(min-width: 540px) 490px, calc(100vw - 48px)"
                 alt="Café Crème branded takeaway cup on textured stone in warm sunlight"
                 width={3340}
                 height={1882}
@@ -114,7 +66,7 @@ export const OurStorySection: React.FC = () => {
             </div>
 
             <div className="mt-3.5 flex items-center justify-end">
-              <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#321D18]/55">
+              <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#321D18]/75">
                 THE CRÈME CUP — SAWANGI, WARDHA
               </span>
             </div>
