@@ -35,7 +35,7 @@ export const OurStorySection: React.FC = () => {
             </p>
 
             <p className="story-reveal">
-              Bringing the Café Crème experience to Sawangi, Wardha. A welcoming
+              Bringing the Café Crème experience to Wardha. A welcoming
               spot for students, friends and coffee lovers to enjoy their
               favourite flavours and create little moments of happiness.
             </p>
@@ -67,7 +67,7 @@ export const OurStorySection: React.FC = () => {
 
             <div className="mt-3.5 flex items-center justify-end">
               <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#321D18]/75">
-                THE CRÈME CUP — SAWANGI, WARDHA
+                THE CRÈME CUP — NALWADI, WARDHA
               </span>
             </div>
           </div>

@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
             {BRAND_INFO.copyright}
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8D8C2]/70">
-            NEAR DATTA MEGHE MEDICAL COLLEGE, SAWANGI
+            NEAR MARUTI CAR SHOWROOM, NALWADI, NAGPUR ROAD, WARDHA
           </p>
         </div>
       </div>
