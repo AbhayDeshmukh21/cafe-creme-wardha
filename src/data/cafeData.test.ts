@@ -10,7 +10,7 @@ test('Signature Collection contains exact four required Café Crème products in
   assert.equal(SIGNATURE_PRODUCTS.length, 4);
   assert.deepEqual(
     SIGNATURE_PRODUCTS.map((p) => p.name),
-    ['Dalgona Crème', 'Bournville Kuka', 'Sizzling Brownie', 'Watermelon Mojito']
+    ['Bournville kuka', 'Kuka royale', 'Sizzling Brownie', 'Watermelon Mojito']
   );
   assert.deepEqual(
     SIGNATURE_PRODUCTS.map((p) => p.podiumSlot),
@@ -27,7 +27,7 @@ test('Signature Collection contains exact four required Café Crème products in
   );
 });
 
-test('Foreground/background layering places Sizzling Brownie in front and Bournville Kuka in back', () => {
+test('Foreground/background layering places Sizzling Brownie in front and Kuka royale in back', () => {
   const kuka = SIGNATURE_PRODUCTS.find((p) => p.id === 'kuka')!;
   const dalgona = SIGNATURE_PRODUCTS.find((p) => p.id === 'dalgona')!;
   const redfizz = SIGNATURE_PRODUCTS.find((p) => p.id === 'redfizz')!;

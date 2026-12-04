@@ -53,7 +53,7 @@ export const ASSETS = {
 export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
   {
     id: 'dalgona',
-    name: 'Dalgona Crème',
+    name: 'Bournville kuka',
     description: 'Velvety whipped coffee foam layered over chilled milk.',
     imageSrc: ASSETS.dalgonaPng,
     imageSrcSet: '/assets/cafe/dalgona-240.webp 240w, /assets/cafe/dalgona-560.webp 560w',
@@ -74,7 +74,7 @@ export const SIGNATURE_PRODUCTS: SignatureProduct[] = [
   },
   {
     id: 'kuka',
-    name: 'Bournville Kuka',
+    name: 'Kuka royale',
     description: 'Our legendary thick crushed-chocolate blend with roasted cookie crunch.',
     imageSrc: ASSETS.kukaPng,
     imageSrcSet: '/assets/cafe/kuka-200.webp 200w, /assets/cafe/kuka-440.webp 440w',
